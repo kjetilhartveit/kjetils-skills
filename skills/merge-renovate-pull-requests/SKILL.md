@@ -22,6 +22,8 @@ You may use the GitHub CLI to get fetch pull requests from the GitHub repo, see 
 ## Merge exceptions:
 
 - eslint / eslint monorepo should not be updated to >= v10 yet because they haven't patched a bug.
+- When several PRs touch the lockfile (e.g. `pnpm-lock.yaml`), merging them one by one will conflict. Resolving the conflict by taking one side's lockfile wholesale can silently revert an earlier merged PR's version, so after resolving, run `pnpm install --fix-lockfile` and check the lockfile still resolves every merged PR's version (e.g. `grep` the direct dependency's `version:` in the importers section).
+- A pnpm update may introduce permission prompts for packages that ship new kinds of content (pnpm 12.27 asks whether a package's bundled agent skills may be used). Approve with `pnpm approve <pkg>` and commit the `permissions` entry pnpm writes into `pnpm-workspace.yaml` so CI stays quiet.
 
 ## Logging agent merges in the PR:
 
