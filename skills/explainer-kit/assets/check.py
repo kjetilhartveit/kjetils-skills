@@ -1,14 +1,19 @@
+# /// script
+# requires-python = "==3.13.*"
+# # Pinned, since each version of Playwright needs its own build of Chromium.
+# dependencies = ["playwright==1.62.0"]
+# ///
 """Check an assembled explainer page on a desktop and a phone, and list only what needs fixing.
 
-Usage: python check.py index.html [--shots DIR]
+Usage: uv run check.py index.html [--shots DIR]
 
 Opens the page at 1440x900 and 390x844 (dark), scrolls every scroll step to the reading line and prints one line
 per problem: page wider than the screen, sticky panels or code blocks cut off, SVG labels too small to read on a
 phone, story panels out of view or covering their step, and console errors. Exit code 0 = nothing to fix.
 --shots saves a desktop and a phone screenshot of the first screen, if you want to look once.
 
-Needs Python Playwright (`pip install playwright && playwright install chromium`). If it is missing, skip the
-check rather than writing your own.
+uv installs Playwright. If its Chromium is missing: `uvx playwright@1.62.0 install chromium`.
+Without uv, run it with a Python that has Playwright, or skip the check rather than writing your own.
 """
 
 from __future__ import annotations

@@ -129,6 +129,6 @@ option): ≤ 8 real lines, one string per line, shown under the rows with the fi
 
 ## 9. Checking
 
-`python check.py index.html` opens the page on a desktop and a phone and lists only real problems (overflow,
+`uv run check.py index.html` opens the page on a desktop and a phone and lists only real problems (overflow,
 cut-off panels or code, unreadable SVG labels, story panel out of view, console errors). Fix what it lists, run
 it once more, stop.
