@@ -76,7 +76,7 @@ code the reader would change, ≤ 8 lines), and one line per chapter. Chapters:
 python <kit>/assets/preview.py decide.json --out frag-decide.html
 python <kit>/assets/assemble.py --page --toc --title "Short name" --overview overview.html \
   --section story=frag-story.html --section decide=frag-decide.html --out index.html
-python <kit>/assets/check.py index.html
+uv run <kit>/assets/check.py index.html
 ```
 
 - Run these only after every file write has returned, as one chained command.
